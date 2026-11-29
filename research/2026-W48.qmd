@@ -1,0 +1,207 @@
+---
+title: "2026-W48 Weekly Market Intelligence"
+date: "2026-11-29"
+categories:
+  - Consumer Demand
+  - Market Intelligence
+toc: true
+page-layout: full
+body-classes: research-report
+---
+
+::: {.investment-snapshot}
+
+<div class="snapshot-header">
+<span class="research-badge research-badge-yellow">YELLOW</span>
+<span class="research-badge">59/100</span>
+<span class="research-badge">STRONG (SEC + AP + RETAILER) EVIDENCE</span>
+</div>
+
+<div class="snapshot-grid">
+
+<div>
+<span class="snapshot-label">PUBLIC EXPOSURE</span>
+<strong>GAIN preferred + debt in Schylling</strong>
+</div>
+
+<div>
+<span class="snapshot-label">MATERIALITY</span>
+<strong>Moderate (~5–7% of portfolio FV)</strong>
+</div>
+
+<div>
+<span class="snapshot-label">STATUS</span>
+<strong>Ranked</strong>
+</div>
+
+</div>
+
+<div class="snapshot-verdict">
+<strong>Investment view:</strong> Seasonal NeeDoh strength plus clear BDC look‑through makes this a research‑worthy YELLOW, but the exposure is concentrated and the driver is seasonal.
+</div>
+
+:::
+
+## Executive briefing
+- One lead investment story qualified this week: NeeDoh scarcity and GAIN look-through (Priority: YELLOW; Investment score: 59/100).
+- ACOTAR two-book launch (Bloomsbury) remains a high-quality, dated catalyst story (Jan 12, 2027) but had no material new development this week; status unchanged (Still watching).
+- PS5 Pro scarcity persisted through Black Friday weekend (Nov 27–29) but evidence remains SKU-specific and transitory; as a continuing story it stays in Still watching without a score change.
+- A new “PS5 stock shortages” submission added little incremental investable insight beyond the PS5 Pro thread and the known GTA VI holiday driver; we treated it as a duplicate and rejected it.
+- A “Hollister restock” submission lacked a verified event or cadence and offered negligible investment transmission; rejected.
+
+## Ranked stories
+
+::: {.research-story-card}
+<div class="research-story-header">
+<div>
+<div class="research-story-rank">RANK 1</div>
+<div class="research-story-title">NeeDoh scarcity and GAIN look-through</div>
+</div>
+<div class="research-story-meta">
+<span class="research-badge research-badge-yellow">YELLOW</span>
+<span class="research-badge">59/100</span>
+</div>
+</div>
+
+<div class="research-story-body">
+::: {.research-story-field}
+<span class="research-story-label">VERIFIED DEVELOPMENT</span>
+
+AP’s Black Friday report (Nov 27) highlighted Walmart’s store‑only NeeDoh sampler; Five Below’s NeeDoh Advent Calendar was sold out online by Nov 20; GAIN’s 9/30/26 10‑Q shows Schylling preferred equity at $77.882M and term debt of $16.981M (SOFR+11%, 14.7% cash) outstanding.
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">WHY IT MATTERS</span>
+
+The holiday sell‑through on limited NeeDoh SKUs supports seasonal performance at Schylling, flowing through to GAIN both via NAV sensitivity (preferred equity fair‑value marks) and contractual interest income on secured debt.
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">STRONGEST VERIFIED PUBLIC-COMPANY CONNECTION</span>
+
+Gladstone Investment Corporation (NASDAQ: GAIN) — portfolio exposure to Schylling via preferred equity and first‑lien term debt.
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">INVESTMENT INSTRUMENT (WHEN RELEVANT)</span>
+
+Preferred equity (FV) and secured term debt (floating-rate, SOFR+11%).
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">FAIR-VALUE/NAV MECHANISM</span>
+
+Stronger Schylling performance can drive positive unrealized appreciation of the preferred, affecting GAIN’s NAV.
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">INCOME/CASH-FLOW MECHANISM</span>
+
+Contractual interest on Schylling term debt; preferred dividend terms not disclosed — no income assumption beyond disclosed debt coupon.
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">FINANCIAL MATERIALITY</span>
+
+Moderate — Schylling preferred ≈5.4% of GAIN’s total investments at FV (77.882/1,430.865); ≈6.6% including the $16.981M debt (as of 9/30/26).
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">EVIDENCE QUALITY</span>
+
+Strong on ownership/financials (SEC 10‑Q); solid on holiday sell‑through (AP + retailer product page).
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">CATALYST</span>
+
+12/31/26 quarter-end marks to be reported in the next 10‑Q; watch for any incremental unrealized appreciation or commentary on Schylling.
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">MONITORING TRIGGER</span>
+
+Continued December restocks that sell through quickly at Walmart/Five Below and any expanded holiday SKUs; or, conversely, broad normalization and markdowns.
+
+::: 
+
+::: {.research-story-verdict}
+<span class="research-story-label">ONE-SENTENCE EDITORIAL VERDICT</span>
+
+Seasonal NeeDoh strength plus clear BDC look‑through makes this a research‑worthy YELLOW, but the exposure is concentrated and the driver is seasonal.
+
+::: 
+
+::: {.research-story-field}
+<span class="research-story-label">KEY SOURCES</span>
+
+[GAIN 10‑Q 9/30/26 (SEC)](https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm); [GAIN 10‑Q 6/30/26 (Company IR HTML mirror)](https://www.gladstoneinvestment.com/investors/sec-filings/all-sec-filings/content/0001321741-26-000017/gain-20260630.htm); [AP Black Friday wrap mentioning Walmart’s NeeDoh special (11/27/26)](https://apnews.com/article/black-friday-deals-shopping-stores-online-21e10113de5d5941024b3220bec29433); [Five Below NeeDoh Advent Calendar — sold out snapshot (11/20/26)](https://www.fivebelow.com/products/nee-doh-advent-24-days-of-surprises-24-pack-9242741?variant=9242742).
+
+::: 
+
+</div>
+
+:::
+
+## Still watching
+- ACOTAR two‑book launch (Bloomsbury) — Still watching: nothing new this week. Last reported in 2026-W47 (ORANGE, 68/100). Would move up on issuer‑verified reprint volumes or stronger‑than‑expected #6/#7 carry into January.
+- PS5 Pro stockouts (GTA VI/Black Friday) — Still watching: nothing materially new vs last week’s thesis. Last reported in 2026-W47 (WHITE, 46/100). Would move up only if Sony/retailers confirm persistent supply tightness or if scarcity extends well into December with official commentary.
+
+## Comparison table
+Topic/subtheme | Priority | Score | Public exposure | Materiality | Evidence quality | Status
+|---|---|---:|---|---|---|---|
+NeeDoh scarcity and GAIN look‑through | YELLOW | 59 | GAIN preferred + debt in Schylling | Moderate (~5–7% of portfolio FV) | Strong (SEC + AP + retailer) | Ranked
+ACOTAR two‑book launch (Bloomsbury) | ORANGE | 68 | BMY common equity (publisher) | High for BMY | High (RNS + BookScan) | Still watching
+PS5 Pro stockouts (GTA VI/Black Friday) | WHITE | 46 | SONY hardware; TTWO driver | Low–moderate | Mixed (trackers + primary on driver) | Still watching
+PS5 stock shortages (base + Pro) | WHITE | 48 | SONY hardware; TTWO driver | Limited incremental vs driver | Mixed (trackers + press) | Rejected (duplicate)
+Hollister restock (ANF) | WHITE | 34 | ANF operating | Low | Moderate (filings + site) | Rejected
+
+## Monitoring signals
+No current monitoring signals below 50 this week.
+
+## Rejected or low-value signals
+- PS5 stock shortages (base + Pro) — Rejected: duplicate story (overlaps PS5 Pro thread with no incremental investable mechanism).
+- Hollister restock (ANF) — Rejected: no verified event (no disclosed cadence or specific sell‑out event; negligible transmission to ANF results).
+
+## Analyst-quality flags
+- Replaced weaker issuer-hosted HTML mirrors with primary SEC filings for GAIN 10‑Q (9/30/26) when citing portfolio exposure and totals; figures unchanged but citation quality improved.
+- Verified the portfolio denominator used for GAIN materiality (ending investment portfolio at fair value $1,430.865M as of 9/30/26) directly from the SEC filing; percentage calculations (≈5.4% preferred; ≈6.6% including debt) confirmed.
+- For PS5/GTA VI references, validated Take‑Two’s Nov 20, 2026 press release/8‑K exhibit including the “$3.79B day‑one retail sales” and “32.5M units sold pre‑release” metrics to avoid reliance on secondary summaries.
+
+## Next-week watchlist
+- NeeDoh scarcity and GAIN look‑through
+  - Move up: Evidence of continued December sell‑through across additional SKUs and/or GAIN disclosure indicating further unrealized appreciation on Schylling at 12/31/26.
+  - Move down: Broad restock normalization or discounting signals; lack of follow‑through beyond Black Friday/Cyber Monday.
+  - Drop: If December checks show ample on-shelf supply with weak turns or if GAIN marks Schylling flat/down for 12/31/26.
+- ACOTAR two‑book launch (Bloomsbury)
+  - Move up: Bloomsbury reprint announcements, trading updates, or BookScan trajectories showing unusually strong tail into mid‑December; confirmation of #7 preorder strength.
+  - Move down: Faster‑than‑expected decay for #6 on weekly charts; lack of new issuer detail ahead of Jan 12.
+  - Drop: Material date change or disruption to the Jan 12, 2027 release.
+- PS5 Pro stockouts (GTA VI/Black Friday)
+  - Move up: Documented absence of $899 PS5 Pro restocks into mid‑December and/or official Sony commentary acknowledging supply constraint.
+  - Move down: Stable, readily available PS5 Pro inventory returns across major U.S. retailers within a week.
+  - Drop: Clear evidence scarcity was transitory with no measurable impact on Sony’s holiday hardware mix/margins.
+
+## Sources
+- NeeDoh scarcity and GAIN look‑through — Form 10‑Q (quarter ended Sept 30, 2026); Gladstone Investment Corporation; SEC; published Nov 2026; event date 2026‑09‑30; https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm — Primary; Supports Schylling preferred FV $77.882M, Schylling term debt $16.981M (SOFR+11%, 14.7% cash), total investments FV $1,430.865M, and unrealized appreciation figures.
+- NeeDoh scarcity and GAIN look‑through — Form 10‑Q (quarter ended June 30, 2026); Gladstone Investment Corporation; Company IR HTML mirror; published Aug 6, 2026; event date 2026‑06‑30; https://www.gladstoneinvestment.com/investors/sec-filings/all-sec-filings/content/0001321741-26-000017/gain-20260630.htm — Issuer; Baseline Schylling preferred FV $69.829M.
+- NeeDoh scarcity and GAIN look‑through — “Black Friday shoppers undeterred by inflation and bad weather”; Associated Press; Nov 27, 2026; event date 2026‑11‑27; https://apnews.com/article/black-friday-deals-shopping-stores-online-21e10113de5d5941024b3220bec29433 — Major newswire; Confirms Walmart’s store‑only NeeDoh sampler.
+- NeeDoh scarcity and GAIN look‑through — “NEEDOH Advent Calendar | Five Below”; Five Below product page; accessed Nov 20, 2026; event date 2026‑11‑20 (sold‑out snapshot); https://www.fivebelow.com/products/nee-doh-advent-24-days-of-surprises-24-pack-9242741?variant=9242742 — Retailer page; Confirms online sell‑out status.
+- NeeDoh scarcity and GAIN look‑through — “The NEEDOH Advent Calendar drops TOMORROW!”; Milled (Five Below marketing email); Nov 13, 2026; event 2026‑11‑14; https://milled.com/fivebelow.com/the-needoh-advent-calendar-drops-tomorrow-set-that-alarm-viYQyTUk2k1Kwbxy — Marketing aggregator; Confirms drop timing.
+
+- ACOTAR two‑book launch (Bloomsbury) — “Sarah J. Maas announces two publication dates in the next year and Bloomsbury Trading Update”; Bloomsbury (RNS/IR); Mar 5, 2026; events 2026‑10‑27 and 2027‑01‑12; https://www.bloomsbury-ir.co.uk/media/press_releases/2026/050326.asp — Primary; Confirms both publication dates.
+- ACOTAR two‑book launch (Bloomsbury) — “Target brings the world of ACOTAR… Midnight Release Celebrations”; Target corporate newsroom; Oct 2, 2026; event Oct 26–27, 2026; https://corporate.target.com/news-features/article/2026/10/target-acotar-collection-midnight-release — Issuer; Confirms ~250 midnight events and exclusives.
+- ACOTAR two‑book launch (Bloomsbury) — “Maas’s latest ACOTAR novel sells nearly 1 million copies in first week”; Publishers Weekly (Circana/BookScan); Nov 6, 2026; event week ended Nov 2, 2026 (approx. first-week reporting); https://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101707-maas-s-latest-acotar-novel-sells-nearly-1-million-copies-in-first-week.html — Trade press; Quantifies U.S. week‑one hardcover units.
+
+- PS5 Pro stockouts (GTA VI/Black Friday) — “Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79B in Day One Retail Sales”; Take‑Two press release/8‑K exhibit; Nov 20, 2026; event 2026‑11‑19; https://ir.take2games.com/node/32701/pdf — Primary; Confirms driver scale and pre‑release 32.5M units sold.
+- PS5 Pro stockouts (GTA VI/Black Friday) — “New Price Changes for PS5, PS5 Pro…”; PlayStation Blog; Mar 27, 2026 (effective Apr 2, 2026); event 2026‑04‑02; https://blog.playstation.com/?p=417048 — Issuer; Confirms PS5 Pro $899.99 MSRP.
+- PS5 Pro stockouts (GTA VI/Black Friday) — “PS5 Pro Black Friday: no store has sold it at $899 today…”; The Shortcut; Nov 27–28, 2026; event Nov 27–29, 2026; https://www.theshortcut.com/p/ps5-pro-black-friday-restock-cyber-monday — Tracker/press; Corroborates lack of $899 restocks on Black Friday and brief refurb sell‑outs.
