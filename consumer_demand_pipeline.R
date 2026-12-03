@@ -316,6 +316,8 @@ format_memory_story <- function(story) {
     "Last reported: ", story$last_reported %||% "",
     " (", story$last_reported_date %||% "", ")\n",
     "Times reported: ", story$times_reported %||% 1, "\n",
+    "Consecutive ranked updates without a ", STALE_SCORE_CHANGE, "-point score change: ",
+    as.integer(story$ranked_weeks_unchanged %||% 0L), "\n",
     "Last status: ", story$last_status %||% "", "\n",
     "Last priority / score: ", story$last_priority %||% "", " / ",
     if (is.na(score)) "—" else paste0(score, "/100"), "\n",
@@ -384,12 +386,22 @@ extract_story_memory_update <- function(text) {
   list(text = clean_text, update = update)
 }
 
+# Facts are matched by name, ignoring parenthetical source tags such as
+# "(GAIN 10-Q)", so the same fact reported under slightly different names
+# is stored once. Later entries replace earlier ones, including duplicates
+# already in memory.
+pinned_fact_key <- function(f) {
+  name <- as.character(f$fact %||% "")
+  name <- stringr::str_remove_all(name, "\\([^)]*\\)")
+  memory_compact_key(name)
+}
+
 merge_pinned_facts <- function(old_facts, new_facts) {
   old_facts <- old_facts %||% list()
   new_facts <- new_facts %||% list()
-  fact_key <- function(f) memory_compact_key(f$fact %||% "")
-  merged <- old_facts
-  for (f in new_facts) {
+  fact_key <- pinned_fact_key
+  merged <- list()
+  for (f in c(old_facts, new_facts)) {
     if (!is.list(f) || !nzchar(fact_key(f))) next
     existing <- vapply(merged, fact_key, character(1))
     position <- match(fact_key(f), existing)
@@ -407,13 +419,24 @@ merge_pinned_facts <- function(old_facts, new_facts) {
 # dropped.
 CATALYST_KEEP_PAST_DAYS <- 45
 
+# A quarter-end or fiscal-year-end date is not a catalyst: nothing becomes
+# public that day. The catalyst is the filing or results release that
+# reports the period.
+is_period_end_catalyst <- function(event) {
+  event <- stringr::str_to_lower(as.character(event %||% ""))
+  ends_period <- stringr::str_detect(event, "quarter[- ]?end|period[- ]?end|year[- ]?end|fiscal[- ]year end|valuation date")
+  public_event <- stringr::str_detect(event, "10-?q|10-?k|filing|filed|report|results|earnings|release|announce|call|statement")
+  ends_period && !public_event
+}
+
 merge_catalysts <- function(old, new, issue_date = Sys.Date()) {
   old <- old %||% list()
   new <- new %||% list()
   key <- function(c) memory_compact_key(c$event %||% "")
-  merged <- old
+  merged <- purrr::discard(old, function(c) is.list(c) && is_period_end_catalyst(c$event))
   for (c in new) {
     if (!is.list(c) || !nzchar(key(c))) next
+    if (is_period_end_catalyst(c$event)) next
     if (is.na(as.Date(as.character(c$date %||% NA_character_), format = "%Y-%m-%d"))) next
     existing <- vapply(merged, key, character(1))
     position <- match(key(c), existing)
@@ -429,6 +452,11 @@ merge_catalysts <- function(old, new, issue_date = Sys.Date()) {
 # Statuses that mean the story appeared in the published briefing
 # or is being tracked. Rejected topics are not remembered.
 MEMORY_TRACKED_STATUSES <- c("new", "update", "still_watching", "monitoring")
+
+# A story ranked this many weeks in a row without its score moving by
+# STALE_SCORE_CHANGE points needs fresh primary-source evidence to lead again.
+STALE_RANKED_WEEKS <- 3L
+STALE_SCORE_CHANGE <- 5
 
 update_story_memory <- function(memory, update, issue_id, issue_date) {
   if (is.null(update) || length(update$stories %||% list()) == 0) {
@@ -458,6 +486,19 @@ update_story_memory <- function(memory, update, issue_id, issue_date) {
     existing$last_reported <- issue_id
     existing$last_reported_date <- as.character(issue_date)
     existing$times_reported <- as.integer(existing$times_reported %||% 0L) + 1L
+    # Consecutive ranked updates whose score moved less than
+    # STALE_SCORE_CHANGE points. A "still watching" week resets it.
+    new_score <- suppressWarnings(as.numeric(entry$score %||% NA))
+    old_score <- suppressWarnings(as.numeric(existing$last_score %||% NA))
+    unchanged <- as.integer(existing$ranked_weeks_unchanged %||% 0L)
+    existing$ranked_weeks_unchanged <- if (identical(status, "update")) {
+      if (!is.na(new_score) && !is.na(old_score) &&
+          abs(new_score - old_score) < STALE_SCORE_CHANGE) unchanged + 1L else 0L
+    } else if (status %in% c("new", "still_watching")) {
+      0L
+    } else {
+      unchanged
+    }
     existing$last_status <- status
     # A "still watching" entry keeps the last real assessment.
     if (!identical(status, "still_watching")) {
@@ -4454,7 +4495,11 @@ build_weekly_editor_prompt <- function(
 
     "6. Reports marked 'TYPE: STORY-MEMORY FOLLOW-UP CHECK' were researched because the story was reported before, not because it trended this week. Apply rules 1 and 2 to them: a material new development (for example a new quarterly filing that changes a pinned figure) goes under Ranked stories as an update; otherwise list the story under 'Still watching'. Never cite the absence of trend data as a reason to downgrade.\n",
 
-    "7. Reports marked 'TYPE: CATALYST CHECK' were researched because a dated catalyst for a remembered story is near or just passed. Put the story under Ranked stories (as 'Update since <last issue>:') when the check finds new evidence about the catalyst's size or outcome, or the catalyst moves the investment score by 5 points or more; otherwise list it under 'Still watching' and name the catalyst and its date.\n\n",
+    "7. Reports marked 'TYPE: CATALYST CHECK' were researched because a dated catalyst for a remembered story is near or just passed. Put the story under Ranked stories (as 'Update since <last issue>:') when the check finds new evidence about the catalyst's size or outcome, or the catalyst moves the investment score by 5 points or more; otherwise list it under 'Still watching' and name the catalyst and its date.\n",
+
+    "8. Stale leads: when a STORY MEMORY entry shows ", STALE_RANKED_WEEKS, " or more consecutive ranked updates without a ", STALE_SCORE_CHANGE, "-point score change, rank it again only if this week's development comes from a primary source (company filing, official company statement or results, official statistics) published in the last 7 days AND it changes a pinned fact or moves the investment score by ", STALE_SCORE_CHANGE, " points or more. Otherwise list it under 'Still watching'. Never rank such a story just because nothing else qualified; an issue with no ranked story is acceptable.\n",
+
+    "9. Demand evidence must show buyers outpacing supply (sell-outs, waitlists, allocation limits, restock delays, resale premiums) or reported sales. A retailer promotion, doorbuster, ad, product listing or launch announcement is not evidence of demand by itself. A sell-out snapshot counts as new evidence this week only if it is dated within the last 7 days; older snapshots may be cited as background but not as this week's development.\n\n",
 
     "STORY MEMORY\n",
 
@@ -4473,7 +4518,7 @@ build_weekly_editor_prompt <- function(
 
     "{\"stories\": [{\"story_key\": \"needoh\", \"title\": \"NeeDoh scarcity and GAIN look-through\", \"status\": \"update\", \"priority\": \"YELLOW\", \"score\": 58, \"summary\": \"One sentence on the current assessment.\", \"pinned_facts\": [{\"fact\": \"Schylling preferred equity fair value (GAIN 10-Q)\", \"value\": \"$69.8M\", \"as_of\": \"2026-06-30\", \"source_url\": \"https://...\", \"verified_in\": \"", issue_id, "\"}], \"catalysts\": [{\"event\": \"<dated milestone, e.g. next 10-Q filing>\", \"date\": \"YYYY-MM-DD\", \"beneficiaries\": \"<tickers>\", \"source_url\": \"https://...\"}]}]}\n",
 
-    "Rules for the block: include every topic from Ranked stories, Still watching, and Monitoring signals. status is one of new, update, still_watching, monitoring. For continuing stories reuse the exact story_key from STORY MEMORY; for new topics use a short lowercase key naming the product or brand. score is a number or null. pinned_facts lists only key figures you verified against a primary source this week (filings, official disclosures); use an empty list if none. For still_watching entries, priority, score, and summary may repeat the previous values. catalysts lists dated milestones that could change the story's assessment (a launch, release, regulatory decision, or an earnings report expected to show the effect), each with event, date (YYYY-MM-DD; if only the month is known, use the first day and add '(month only)' to event), beneficiaries (tickers, including demand-driver beneficiaries), and source_url. Include only dates verified in this week's reports or carried over from STORY MEMORY, keep existing catalysts unless they changed, include catalysts for monitoring topics too, and use an empty list if none.\n\n",
+    "Rules for the block: include every topic from Ranked stories, Still watching, and Monitoring signals. status is one of new, update, still_watching, monitoring. For continuing stories reuse the exact story_key from STORY MEMORY; for new topics use a short lowercase key naming the product or brand. score is a number or null. pinned_facts lists only key figures you verified against a primary source this week (filings, official disclosures); use an empty list if none. For still_watching entries, priority, score, and summary may repeat the previous values. catalysts lists dated milestones that could change the story's assessment (a launch, release, regulatory decision, or an earnings report expected to show the effect), each with event, date (YYYY-MM-DD; if only the month is known, use the first day and add '(month only)' to event; the date is the day the information becomes public, such as the launch, release, decision, or the filing or results-release date, never a quarter-end or other period-end date; for an upcoming filing use the expected filing date from the company's pattern, such as the same quarter's filing date last year, and add '(expected)' to event), beneficiaries (tickers, including demand-driver beneficiaries), and source_url. Include only dates verified in this week's reports or carried over from STORY MEMORY, keep existing catalysts unless they changed, include catalysts for monitoring topics too, and use an empty list if none.\n\n",
 
     "COMPLETED ANALYST REPORTS\n",
 
