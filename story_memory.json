@@ -27,11 +27,11 @@
           "verified_in": "2026-W48"
         },
         {
-          "fact": "Schylling term debt outstanding and terms (GAIN 10‑Q)",
-          "value": "$16.981M, SOFR+11.0%, 14.7% cash, due 9/2027",
+          "fact": "Schylling term debt outstanding and terms",
+          "value": "$16.981M; SOFR+11.0%; 14.7% cash; due 09/2027",
           "as_of": "2026-09-30",
           "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
-          "verified_in": "2026-W47"
+          "verified_in": "2026-W48"
         },
         {
           "fact": "GAIN ending investment portfolio at fair value",
@@ -39,23 +39,17 @@
           "as_of": "2026-09-30",
           "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
           "verified_in": "2026-W48"
-        },
-        {
-          "fact": "Schylling term debt outstanding and terms",
-          "value": "$16.981M; SOFR+11.0%; 14.7% cash; due 09/2027",
-          "as_of": "2026-09-30",
-          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
-          "verified_in": "2026-W48"
         }
       ],
       "catalysts": [
         {
-          "event": "GAIN quarter end (valuation update)",
-          "date": "2026-12-31",
+          "event": "GAIN 10-Q for quarter ended Dec 31, 2026 (expected; last year's was filed Feb 3, 2026)",
+          "date": "2027-02-03",
           "beneficiaries": "GAIN",
-          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm"
+          "source_url": "https://www.barchart.com/story/news/3652/gladstone-investment-corporation-reports-financial-results-for-its-third-quarter-ended-december-31-2025"
         }
-      ]
+      ],
+      "ranked_weeks_unchanged": 3
     },
     {
       "story_key": "acotar",
@@ -84,7 +78,8 @@
           "beneficiaries": "BMY.L",
           "source_url": "https://www.bloomsbury-ir.co.uk/media/press_releases/2026/050326.asp"
         }
-      ]
+      ],
+      "ranked_weeks_unchanged": 0
     },
     {
       "story_key": "ps5pro",
@@ -98,7 +93,8 @@
       "last_priority": "WHITE",
       "last_score": 46,
       "last_summary": "SKU‑specific PS5 Pro shortages around GTA VI/Black Friday; base PS5 generally available at MSRP; low investment materiality unless scarcity broadens.",
-      "catalysts": []
+      "catalysts": [],
+      "ranked_weeks_unchanged": 0
     }
   ]
 }
