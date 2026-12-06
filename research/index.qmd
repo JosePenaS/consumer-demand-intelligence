@@ -16,39 +16,40 @@ Each report moves from observed demand through verification, ownership mapping, 
 
 ::: {.research-feature}
 
-<div class="research-kicker">2026 · WEEK 48</div>
+<div class="research-kicker">2026 · WEEK 49</div>
 
 ### NeeDoh scarcity and GAIN look‑through
 
 <div class="research-meta">
 <span class="research-badge research-badge-yellow">YELLOW</span>
 <span class="research-badge">59/100</span>
-<span class="research-badge">STRONG EVIDENCE</span>
+<span class="research-badge">MEDIUM‑HIGH EVIDENCE</span>
 </div>
 
-NeeDoh scarcity and GAIN look-through (Priority: YELLOW; Investment score: 59/100).
+No lead stories qualified this week under our rules; the strongest ongoing item (NeeDoh/GAIN) did not deliver a new primary filing or a ≥5‑point score move to overcome stale‑lead discipline.
 
 <div class="research-stats">
 <div>
 <span>PUBLIC EXPOSURE</span>
-<strong>GAIN preferred + debt in Schylling</strong>
+<strong>GAIN preferred equity + term debt in Schylling</strong>
 </div>
 <div>
 <span>MATERIALITY</span>
-<strong>Moderate (~5–7% of portfolio FV)</strong>
+<strong>Moderate</strong>
 </div>
 <div>
 <span>STATUS</span>
-<strong>Ranked</strong>
+<strong>Still watching</strong>
 </div>
 </div>
 
-[Read the full Week 48 report →](2026-W48.qmd){.research-report-link}
+[Read the full Week 49 report →](2026-W49.qmd){.research-report-link}
 
 :::
 
 ## All weekly reports
 
+- **[2026 · Week 49](2026-W49.qmd)** · 2026-12-06 — NeeDoh scarcity and GAIN look‑through (YELLOW, 59/100)
 - **[2026 · Week 48](2026-W48.qmd)** · 2026-11-29 — NeeDoh scarcity and GAIN look‑through (YELLOW, 59/100)
 - **[2026 · Week 47](2026-W47.qmd)** · 2026-11-22 — ACOTAR launch cycle (Bloomsbury) (ORANGE, 68/100)
 - **[2026 · Week 45](2026-W45.qmd)** · 2026-11-08 — NeeDoh scarcity and GAIN look-through (YELLOW, 58/100)
