@@ -15,17 +15,17 @@ The pipeline moves from demand discovery through web verification, corporate own
 
 <!-- LATEST-RESEARCH-START -->
 
-### 2026 · Week 48
+### 2026 · Week 49
 
 #### NeeDoh scarcity and GAIN look‑through
 
-**YELLOW · 59/100 · Strong evidence quality**
+**YELLOW · 59/100 · Medium‑high evidence quality**
 
-NeeDoh scarcity and GAIN look-through (Priority: YELLOW; Investment score: 59/100).
+No lead stories qualified this week under our rules; the strongest ongoing item (NeeDoh/GAIN) did not deliver a new primary filing or a ≥5‑point score move to overcome stale‑lead discipline.
 
 
 
-[Read the full Week 48 report →](research/2026-W48.qmd)
+[Read the full Week 49 report →](research/2026-W49.qmd)
 
 <!-- LATEST-RESEARCH-END -->
 

@@ -4,10 +4,10 @@
       "story_key": "needoh",
       "title": "NeeDoh scarcity and GAIN look-through",
       "first_reported": "2026-W34",
-      "times_reported": 7,
-      "last_reported": "2026-W48",
-      "last_reported_date": "2026-11-29",
-      "last_status": "update",
+      "times_reported": 8,
+      "last_reported": "2026-W49",
+      "last_reported_date": "2026-12-06",
+      "last_status": "still_watching",
       "last_priority": "YELLOW",
       "last_score": 59,
       "last_summary": "Holiday doorbusters and online sell-outs for NeeDoh support seasonal strength; GAIN’s 9/30/26 marks confirm ~5–7% portfolio look-through to Schylling via preferred equity and term debt.",
@@ -23,8 +23,8 @@
           "fact": "Schylling preferred equity fair value (GAIN 10-Q)",
           "value": "$77.882M",
           "as_of": "2026-09-30",
-          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
-          "verified_in": "2026-W48"
+          "source_url": "https://www.gladstoneinvestment.com/investors/sec-filings/all-sec-filings/content/0001321741-26-000022/gain-20260930.htm",
+          "verified_in": "2026-W49"
         },
         {
           "fact": "Schylling term debt outstanding and terms",
@@ -47,17 +47,23 @@
           "date": "2027-02-03",
           "beneficiaries": "GAIN",
           "source_url": "https://www.barchart.com/story/news/3652/gladstone-investment-corporation-reports-financial-results-for-its-third-quarter-ended-december-31-2025"
+        },
+        {
+          "event": "GAIN 10-Q for quarter ended Dec 31, 2026 (expected)",
+          "date": "2027-02-03",
+          "beneficiaries": "GAIN",
+          "source_url": "https://www.gladstoneinvestment.com/newsroom/press-releases/detail/430/gladstone-investment-corporation-reports-financial-results"
         }
       ],
-      "ranked_weeks_unchanged": 3
+      "ranked_weeks_unchanged": 0
     },
     {
       "story_key": "acotar",
       "title": "Target ACOTAR midnight events and Bloomsbury's two-book launch",
       "first_reported": "2026-W40",
-      "times_reported": 3,
-      "last_reported": "2026-W48",
-      "last_reported_date": "2026-11-29",
+      "times_reported": 4,
+      "last_reported": "2026-W49",
+      "last_reported_date": "2026-12-06",
       "last_status": "still_watching",
       "last_priority": "ORANGE",
       "last_score": 68,
@@ -77,6 +83,12 @@
           "date": "2027-01-12",
           "beneficiaries": "BMY.L",
           "source_url": "https://www.bloomsbury-ir.co.uk/media/press_releases/2026/050326.asp"
+        },
+        {
+          "event": "ACOTAR #7 publication",
+          "date": "2027-01-12",
+          "beneficiaries": "BMY.L",
+          "source_url": "https://www.bloomsbury-ir.co.uk/media/press_releases/2026/050326.asp"
         }
       ],
       "ranked_weeks_unchanged": 0
@@ -85,16 +97,38 @@
       "story_key": "ps5pro",
       "title": "PS5 Pro stockouts (GTA VI/Black Friday)",
       "first_reported": "2026-W47",
-      "times_reported": 2,
+      "times_reported": 3,
       "pinned_facts": [],
-      "last_reported": "2026-W48",
-      "last_reported_date": "2026-11-29",
+      "last_reported": "2026-W49",
+      "last_reported_date": "2026-12-06",
       "last_status": "still_watching",
       "last_priority": "WHITE",
       "last_score": 46,
       "last_summary": "SKU‑specific PS5 Pro shortages around GTA VI/Black Friday; base PS5 generally available at MSRP; low investment materiality unless scarcity broadens.",
       "catalysts": [],
       "ranked_weeks_unchanged": 0
+    },
+    {
+      "story_key": "ps5scarcity",
+      "title": "PS5/PS5 Pro holiday scarcity (GTA VI-driven)",
+      "first_reported": "2026-W49",
+      "times_reported": 1,
+      "pinned_facts": [],
+      "last_reported": "2026-W49",
+      "last_reported_date": "2026-12-06",
+      "ranked_weeks_unchanged": 0,
+      "last_status": "monitoring",
+      "last_priority": "WHITE",
+      "last_score": 48,
+      "last_summary": "Short-lived GTA VI + holiday shortages; watch Dec 18 PS Direct refurb shipments and any Sony holiday commentary for persistence/mix effects.",
+      "catalysts": [
+        {
+          "event": "PS Direct refurbished PS5 bundles ship (US)",
+          "date": "2026-12-18",
+          "beneficiaries": "SONY (operating)",
+          "source_url": "https://www.pushsquare.com/news/2026/12/ps5-stock-is-so-scarce-sonys-now-taking-pre-orders-for-refurbished-units"
+        }
+      ]
     }
   ]
 }
