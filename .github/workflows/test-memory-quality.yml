@@ -25,4 +25,4 @@ jobs:
           if (length(miss)) install.packages(miss, repos = "https://cloud.r-project.org")
       - name: Run test
         shell: Rscript {0}
-        run: source("tests/test_memory_quality.R", "research/2026-W49.qmd", echo = FALSE)
+        run: source("tests/test_memory_quality.R", echo = FALSE)
