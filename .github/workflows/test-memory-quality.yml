@@ -2,8 +2,8 @@ name: Test memory quality
 
 on:
   push:
-    branches: [memory-quality]
-    paths: ["consumer_demand_pipeline.R", "story_memory.json", "tests/test_memory_quality.R", ".github/workflows/test-memory-quality.yml"]
+    branches: [memory-quality, w49-fixes]
+    paths: ["consumer_demand_pipeline.R", "story_memory.json", "tests/test_memory_quality.R", "research/2026-W49.qmd", ".github/workflows/test-memory-quality.yml"]
   workflow_dispatch:
 
 permissions:

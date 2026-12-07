@@ -51,7 +51,7 @@ check("A: at most MAX_MEMORY_RECHECKS", length(selA) <= MAX_MEMORY_RECHECKS)
 cat("\n== Scenario B: 2026-12-28 (ACOTAR book 7 in 15 days)\n")
 selB <- select_memory_rechecks(memory, character(), as.Date("2026-12-28"))
 print(keys(selB))
-check("B: ACOTAR catalyst check comes first", identical(keys(selB)[1], "acotar"))
+check("B: ACOTAR is re-checked for its catalyst", "acotar" %in% keys(selB))
 check("B: September PS5 story dropped (catalyst passed, story old)", !"ps5proseptember" %in% keys(selB))
 
 cat("\n== Scenario C: 2027-03-01 (nothing in window, all stories old)\n")

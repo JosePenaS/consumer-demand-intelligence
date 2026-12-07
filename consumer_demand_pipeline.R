@@ -429,18 +429,39 @@ is_period_end_catalyst <- function(event) {
   ends_period && !public_event
 }
 
+# Tickers named in a catalyst's beneficiaries, e.g. "BMY.L; SONY (operating)"
+# -> c("BMY.L", "SONY").
+catalyst_tickers <- function(c) {
+  b <- toupper(as.character(c$beneficiaries %||% ""))
+  b <- stringr::str_remove_all(b, "\\([^)]*\\)")
+  tickers <- unique(stringr::str_extract_all(b, "\\b[A-Z][A-Z0-9]{0,5}(\\.[A-Z]{1,2})?\\b")[[1]])
+  setdiff(tickers, c("AND", "THE", "OF", "INC", "PLC", "LTD", "CORP", "CO", "US", "UK"))
+}
+
+# Two catalysts are the same event when their names match, or when they
+# fall on the same date and name at least one common ticker (the AI often
+# words the same event differently from week to week).
+same_catalyst <- function(a, b) {
+  key <- function(c) memory_compact_key(c$event %||% "")
+  if (nzchar(key(a)) && identical(key(a), key(b))) return(TRUE)
+  da <- as.character(a$date %||% ""); db <- as.character(b$date %||% "")
+  nzchar(da) && identical(da, db) &&
+    length(intersect(catalyst_tickers(a), catalyst_tickers(b))) > 0
+}
+
 merge_catalysts <- function(old, new, issue_date = Sys.Date()) {
   old <- old %||% list()
   new <- new %||% list()
   key <- function(c) memory_compact_key(c$event %||% "")
-  merged <- purrr::discard(old, function(c) is.list(c) && is_period_end_catalyst(c$event))
-  for (c in new) {
+  merged <- list()
+  # Old entries first (cleaning duplicates already in memory), then new
+  # ones; a later entry for the same event replaces the earlier one.
+  for (c in c(old, new)) {
     if (!is.list(c) || !nzchar(key(c))) next
     if (is_period_end_catalyst(c$event)) next
     if (is.na(as.Date(as.character(c$date %||% NA_character_), format = "%Y-%m-%d"))) next
-    existing <- vapply(merged, key, character(1))
-    position <- match(key(c), existing)
-    if (is.na(position)) merged[[length(merged) + 1]] <- c else merged[[position]] <- c
+    position <- which(vapply(merged, function(m) same_catalyst(m, c), logical(1)))
+    if (length(position) == 0) merged[[length(merged) + 1]] <- c else merged[[position[[1]]]] <- c
   }
   issue_date <- as.Date(issue_date)
   purrr::keep(merged, function(c) {
@@ -487,14 +508,16 @@ update_story_memory <- function(memory, update, issue_id, issue_date) {
     existing$last_reported_date <- as.character(issue_date)
     existing$times_reported <- as.integer(existing$times_reported %||% 0L) + 1L
     # Consecutive ranked updates whose score moved less than
-    # STALE_SCORE_CHANGE points. A "still watching" week resets it.
+    # STALE_SCORE_CHANGE points. Only a new story or a real score move
+    # resets it; "still watching" and "monitoring" weeks keep the count, so
+    # a story cannot dodge the stale-lead rule by sitting out one week.
     new_score <- suppressWarnings(as.numeric(entry$score %||% NA))
     old_score <- suppressWarnings(as.numeric(existing$last_score %||% NA))
     unchanged <- as.integer(existing$ranked_weeks_unchanged %||% 0L)
     existing$ranked_weeks_unchanged <- if (identical(status, "update")) {
       if (!is.na(new_score) && !is.na(old_score) &&
           abs(new_score - old_score) < STALE_SCORE_CHANGE) unchanged + 1L else 0L
-    } else if (status %in% c("new", "still_watching")) {
+    } else if (identical(status, "new")) {
       0L
     } else {
       unchanged
@@ -4426,7 +4449,7 @@ build_weekly_editor_prompt <- function(
     
     "## Executive briefing\n",
     
-    "Write 4-7 concise bullets. Begin with whether any lead investment story qualified.\n\n",
+    "Write 4-7 concise bullets. Begin with whether any lead investment story qualified. Write for outside readers: never mention internal rules or machinery (do not write 'our rules', 'stale-lead', 'discipline', 'STORY MEMORY', 'pipeline', 'analyst report', or rule numbers). When no story qualified, say so plainly, for example: 'No new story met our evidence bar this week; the stories we track are listed under Still watching.'\n\n",
     
     "## Ranked stories\n",
     
@@ -4518,7 +4541,7 @@ build_weekly_editor_prompt <- function(
 
     "{\"stories\": [{\"story_key\": \"needoh\", \"title\": \"NeeDoh scarcity and GAIN look-through\", \"status\": \"update\", \"priority\": \"YELLOW\", \"score\": 58, \"summary\": \"One sentence on the current assessment.\", \"pinned_facts\": [{\"fact\": \"Schylling preferred equity fair value (GAIN 10-Q)\", \"value\": \"$69.8M\", \"as_of\": \"2026-06-30\", \"source_url\": \"https://...\", \"verified_in\": \"", issue_id, "\"}], \"catalysts\": [{\"event\": \"<dated milestone, e.g. next 10-Q filing>\", \"date\": \"YYYY-MM-DD\", \"beneficiaries\": \"<tickers>\", \"source_url\": \"https://...\"}]}]}\n",
 
-    "Rules for the block: include every topic from Ranked stories, Still watching, and Monitoring signals. status is one of new, update, still_watching, monitoring. For continuing stories reuse the exact story_key from STORY MEMORY; for new topics use a short lowercase key naming the product or brand. score is a number or null. pinned_facts lists only key figures you verified against a primary source this week (filings, official disclosures); use an empty list if none. For still_watching entries, priority, score, and summary may repeat the previous values. catalysts lists dated milestones that could change the story's assessment (a launch, release, regulatory decision, or an earnings report expected to show the effect), each with event, date (YYYY-MM-DD; if only the month is known, use the first day and add '(month only)' to event; the date is the day the information becomes public, such as the launch, release, decision, or the filing or results-release date, never a quarter-end or other period-end date; for an upcoming filing use the expected filing date from the company's pattern, such as the same quarter's filing date last year, and add '(expected)' to event), beneficiaries (tickers, including demand-driver beneficiaries), and source_url. Include only dates verified in this week's reports or carried over from STORY MEMORY, keep existing catalysts unless they changed, include catalysts for monitoring topics too, and use an empty list if none.\n\n",
+    "Rules for the block: include every topic from Ranked stories, Still watching, and Monitoring signals. status is one of new, update, still_watching, monitoring. For continuing stories reuse the exact story_key from STORY MEMORY; for new topics use a short lowercase key naming the product or brand. One product or franchise = one story: if a topic concerns the same product, its variants, or the same demand driver as a STORY MEMORY entry (for example 'PS5 holiday scarcity' and 'PS5 Pro stockouts'), reuse that entry's story_key and update its title and summary instead of creating a second entry; in the report, list it once (one Comparison-table row, one watchlist entry). score is a number or null. pinned_facts lists only key figures you verified against a primary source this week (filings, official disclosures); use an empty list if none. For still_watching entries, priority, score, and summary may repeat the previous values. catalysts lists dated milestones that could change the story's assessment (a launch, release, regulatory decision, or an earnings report expected to show the effect), each with event, date (YYYY-MM-DD; if only the month is known, use the first day and add '(month only)' to event; the date is the day the information becomes public, such as the launch, release, decision, or the filing or results-release date, never a quarter-end or other period-end date; for an upcoming filing use the expected filing date from the company's pattern, such as the same quarter's filing date last year, and add '(expected)' to event), beneficiaries (tickers, including demand-driver beneficiaries), and source_url. Include only dates verified in this week's reports or carried over from STORY MEMORY, keep existing catalysts unless they changed, include catalysts for monitoring topics too, and use an empty list if none.\n\n",
 
     "COMPLETED ANALYST REPORTS\n",
 
@@ -5054,216 +5077,249 @@ escape_report_html <- function(x) {
   x
 }
 
-investment_snapshot_block <- character()
-
-comparison_header_index <- grep(
-  "^[[:space:]]*\\|?[[:space:]]*Topic/subtheme[[:space:]]*\\|",
-  quarto_lines
-)
-
-if (length(comparison_header_index) > 0) {
-  
-  header_index <- comparison_header_index[[1]]
-  
-  candidate_indices <- seq.int(
-    from = header_index + 1,
-    to = min(length(quarto_lines), header_index + 6)
+# Quiet-week box: shown when no story qualified as a lead.
+quiet_week_snapshot <- function() {
+  c(
+    "::: {.investment-snapshot}",
+    "",
+    '<div class="snapshot-header">',
+    '<span class="research-badge">NO LEAD STORY THIS WEEK</span>',
+    "</div>",
+    "",
+    '<div class="snapshot-verdict">',
+    "<strong>This week:</strong> No new story met our evidence bar. The stories we track are listed under Still watching.",
+    "</div>",
+    "",
+    ":::",
+    ""
   )
+}
+
+# TRUE when the report has at least one ranked story (a story card or an
+# editorial-verdict line).
+report_has_ranked_story <- function(quarto_lines) {
+  any(grepl("research-story-verdict", quarto_lines, fixed = TRUE)) ||
+    any(grepl("^-[[:space:]]+(\\*\\*)?One.*sentence editorial verdict:", quarto_lines, ignore.case = TRUE))
+}
+
+build_investment_snapshot <- function(quarto_lines) {
+  if (!report_has_ranked_story(quarto_lines)) {
+    return(quiet_week_snapshot())
+  }
+  investment_snapshot_block <- character()
+
+  comparison_header_index <- grep(
+    "^[[:space:]]*\\|?[[:space:]]*Topic/subtheme[[:space:]]*\\|",
+    quarto_lines
+  )
+
+  if (length(comparison_header_index) > 0) {
   
-  candidate_lines <- quarto_lines[candidate_indices]
+    header_index <- comparison_header_index[[1]]
   
-  data_candidates <- candidate_indices[
-    grepl("\\|", candidate_lines) &
-      !grepl(
-        "^[[:space:]]*\\|?[[:space:]]*:?-{3,}",
-        candidate_lines
-      )
-  ]
-  
-  if (length(data_candidates) > 0) {
-    
-    comparison_row <- quarto_lines[data_candidates[[1]]]
-    
-    comparison_cells <- strsplit(
-      comparison_row,
-      "\\|"
-    )[[1]]
-    
-    comparison_cells <- stringr::str_trim(
-      comparison_cells
+    candidate_indices <- seq.int(
+      from = header_index + 1,
+      to = min(length(quarto_lines), header_index + 6)
     )
-    
-    comparison_cells <- comparison_cells[
-      nzchar(comparison_cells)
-    ]
-    
-    if (length(comparison_cells) >= 7) {
-      
-      snapshot_priority <- comparison_cells[[2]]
-      snapshot_score <- comparison_cells[[3]]
-      snapshot_exposure <- comparison_cells[[4]]
-      snapshot_materiality <- comparison_cells[[5]]
-      snapshot_evidence <- comparison_cells[[6]]
-      snapshot_status <- comparison_cells[[7]]
-      
-      snapshot_priority_class <- switch(
-        toupper(snapshot_priority),
-        "YELLOW" = " research-badge-yellow",
-        "ORANGE" = " research-badge-orange",
-        "RED" = " research-badge-red",
-        ""
-      )
-      
-      snapshot_score_label <- if (
-        grepl("/", snapshot_score, fixed = TRUE)
-      ) {
-        snapshot_score
-      } else {
-        paste0(snapshot_score, "/100")
-      }
-      
-      snapshot_evidence_label <- toupper(snapshot_evidence)
-      
-      if (
-        nzchar(snapshot_evidence_label) &&
+  
+    candidate_lines <- quarto_lines[candidate_indices]
+  
+    data_candidates <- candidate_indices[
+      grepl("\\|", candidate_lines) &
         !grepl(
-          "EVIDENCE",
-          snapshot_evidence_label,
-          fixed = TRUE
+          "^[[:space:]]*\\|?[[:space:]]*:?-{3,}",
+          candidate_lines
         )
-      ) {
-        snapshot_evidence_label <- paste(
-          snapshot_evidence_label,
-          "EVIDENCE"
+    ]
+  
+    if (length(data_candidates) > 0) {
+    
+      comparison_row <- quarto_lines[data_candidates[[1]]]
+    
+      comparison_cells <- strsplit(
+        comparison_row,
+        "\\|"
+      )[[1]]
+    
+      comparison_cells <- stringr::str_trim(
+        comparison_cells
+      )
+    
+      comparison_cells <- comparison_cells[
+        nzchar(comparison_cells)
+      ]
+    
+      if (length(comparison_cells) >= 7) {
+      
+        snapshot_priority <- comparison_cells[[2]]
+        snapshot_score <- comparison_cells[[3]]
+        snapshot_exposure <- comparison_cells[[4]]
+        snapshot_materiality <- comparison_cells[[5]]
+        snapshot_evidence <- comparison_cells[[6]]
+        snapshot_status <- comparison_cells[[7]]
+      
+        snapshot_priority_class <- switch(
+          toupper(snapshot_priority),
+          "YELLOW" = " research-badge-yellow",
+          "ORANGE" = " research-badge-orange",
+          "RED" = " research-badge-red",
+          ""
         )
-      }
       
-      verdict_index <- grep(
-        "^-[[:space:]]+(\\*\\*)?One.*sentence editorial verdict:(\\*\\*)?[[:space:]]*",
-        quarto_lines,
-        ignore.case = TRUE
-      )
-      
-      # Ranked stories have already been converted into cards, so
-      # the verdict usually sits inside the lead card's verdict
-      # block: take the first text line after its label.
-      card_verdict_index <- grep(
-        "research-story-verdict",
-        quarto_lines,
-        fixed = TRUE
-      )
-      
-      card_verdict <- ""
-      
-      if (length(card_verdict_index) > 0) {
-        
-        following <- quarto_lines[
-          seq(
-            card_verdict_index[[1]] + 1L,
-            min(length(quarto_lines), card_verdict_index[[1]] + 8L)
-          )
-        ]
-        
-        following <- stringr::str_trim(following)
-        
-        following <- following[
-          nzchar(following) &
-            !grepl("^<span", following) &
-            !grepl("^:::", following)
-        ]
-        
-        if (length(following) > 0) {
-          card_verdict <- following[[1]]
+        snapshot_score_label <- if (
+          grepl("/", snapshot_score, fixed = TRUE)
+        ) {
+          snapshot_score
+        } else {
+          paste0(snapshot_score, "/100")
         }
-      }
       
-      snapshot_verdict <- if (nzchar(card_verdict)) {
-        
-        card_verdict
-        
-      } else if (length(verdict_index) > 0) {
-        
-        sub(
+        snapshot_evidence_label <- toupper(snapshot_evidence)
+      
+        if (
+          nzchar(snapshot_evidence_label) &&
+          !grepl(
+            "EVIDENCE",
+            snapshot_evidence_label,
+            fixed = TRUE
+          )
+        ) {
+          snapshot_evidence_label <- paste(
+            snapshot_evidence_label,
+            "EVIDENCE"
+          )
+        }
+      
+        verdict_index <- grep(
           "^-[[:space:]]+(\\*\\*)?One.*sentence editorial verdict:(\\*\\*)?[[:space:]]*",
-          "",
-          quarto_lines[verdict_index[[1]]],
+          quarto_lines,
           ignore.case = TRUE
         )
+      
+        # Ranked stories have already been converted into cards, so
+        # the verdict usually sits inside the lead card's verdict
+        # block: take the first text line after its label.
+        card_verdict_index <- grep(
+          "research-story-verdict",
+          quarto_lines,
+          fixed = TRUE
+        )
+      
+        card_verdict <- ""
+      
+        if (length(card_verdict_index) > 0) {
         
-      } else {
+          following <- quarto_lines[
+            seq(
+              card_verdict_index[[1]] + 1L,
+              min(length(quarto_lines), card_verdict_index[[1]] + 8L)
+            )
+          ]
         
-        "See the ranked story for the full investment view."
+          following <- stringr::str_trim(following)
+        
+          following <- following[
+            nzchar(following) &
+              !grepl("^<span", following) &
+              !grepl("^:::", following)
+          ]
+        
+          if (length(following) > 0) {
+            card_verdict <- following[[1]]
+          }
+        }
+      
+        snapshot_verdict <- if (nzchar(card_verdict)) {
+        
+          card_verdict
+        
+        } else if (length(verdict_index) > 0) {
+        
+          sub(
+            "^-[[:space:]]+(\\*\\*)?One.*sentence editorial verdict:(\\*\\*)?[[:space:]]*",
+            "",
+            quarto_lines[verdict_index[[1]]],
+            ignore.case = TRUE
+          )
+        
+        } else {
+        
+          "See the ranked story for the full investment view."
+        }
+      
+        snapshot_verdict <- stringr::str_trim(snapshot_verdict)
+      
+        investment_snapshot_block <- c(
+          "::: {.investment-snapshot}",
+          "",
+          '<div class="snapshot-header">',
+          paste0(
+            '<span class="research-badge',
+            snapshot_priority_class,
+            '">',
+            escape_report_html(toupper(snapshot_priority)),
+            "</span>"
+          ),
+          paste0(
+            '<span class="research-badge">',
+            escape_report_html(snapshot_score_label),
+            "</span>"
+          ),
+          paste0(
+            '<span class="research-badge">',
+            escape_report_html(snapshot_evidence_label),
+            "</span>"
+          ),
+          "</div>",
+          "",
+          '<div class="snapshot-grid">',
+          "",
+          "<div>",
+          '<span class="snapshot-label">PUBLIC EXPOSURE</span>',
+          paste0(
+            "<strong>",
+            escape_report_html(snapshot_exposure),
+            "</strong>"
+          ),
+          "</div>",
+          "",
+          "<div>",
+          '<span class="snapshot-label">MATERIALITY</span>',
+          paste0(
+            "<strong>",
+            escape_report_html(snapshot_materiality),
+            "</strong>"
+          ),
+          "</div>",
+          "",
+          "<div>",
+          '<span class="snapshot-label">STATUS</span>',
+          paste0(
+            "<strong>",
+            escape_report_html(snapshot_status),
+            "</strong>"
+          ),
+          "</div>",
+          "",
+          "</div>",
+          "",
+          '<div class="snapshot-verdict">',
+          paste0(
+            "<strong>Investment view:</strong> ",
+            escape_report_html(snapshot_verdict)
+          ),
+          "</div>",
+          "",
+          ":::",
+          ""
+        )
       }
-      
-      snapshot_verdict <- stringr::str_trim(snapshot_verdict)
-      
-      investment_snapshot_block <- c(
-        "::: {.investment-snapshot}",
-        "",
-        '<div class="snapshot-header">',
-        paste0(
-          '<span class="research-badge',
-          snapshot_priority_class,
-          '">',
-          escape_report_html(toupper(snapshot_priority)),
-          "</span>"
-        ),
-        paste0(
-          '<span class="research-badge">',
-          escape_report_html(snapshot_score_label),
-          "</span>"
-        ),
-        paste0(
-          '<span class="research-badge">',
-          escape_report_html(snapshot_evidence_label),
-          "</span>"
-        ),
-        "</div>",
-        "",
-        '<div class="snapshot-grid">',
-        "",
-        "<div>",
-        '<span class="snapshot-label">PUBLIC EXPOSURE</span>',
-        paste0(
-          "<strong>",
-          escape_report_html(snapshot_exposure),
-          "</strong>"
-        ),
-        "</div>",
-        "",
-        "<div>",
-        '<span class="snapshot-label">MATERIALITY</span>',
-        paste0(
-          "<strong>",
-          escape_report_html(snapshot_materiality),
-          "</strong>"
-        ),
-        "</div>",
-        "",
-        "<div>",
-        '<span class="snapshot-label">STATUS</span>',
-        paste0(
-          "<strong>",
-          escape_report_html(snapshot_status),
-          "</strong>"
-        ),
-        "</div>",
-        "",
-        "</div>",
-        "",
-        '<div class="snapshot-verdict">',
-        paste0(
-          "<strong>Investment view:</strong> ",
-          escape_report_html(snapshot_verdict)
-        ),
-        "</div>",
-        "",
-        ":::",
-        ""
-      )
     }
   }
+  investment_snapshot_block
 }
+
+investment_snapshot_block <- build_investment_snapshot(quarto_lines)
 
 quarto_front_matter <- c(
   "---",
