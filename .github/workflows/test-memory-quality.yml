@@ -2,8 +2,8 @@ name: Test memory quality
 
 on:
   push:
-    branches: [memory-quality]
-    paths: ["consumer_demand_pipeline.R", "story_memory.json", "tests/test_memory_quality.R", ".github/workflows/test-memory-quality.yml"]
+    branches: [memory-quality, w49-fixes]
+    paths: ["consumer_demand_pipeline.R", "story_memory.json", "tests/test_memory_quality.R", "research/2026-W49.qmd", ".github/workflows/test-memory-quality.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,4 +25,4 @@ jobs:
           if (length(miss)) install.packages(miss, repos = "https://cloud.r-project.org")
       - name: Run test
         shell: Rscript {0}
-        run: source("tests/test_memory_quality.R", echo = FALSE)
+        run: source("tests/test_memory_quality.R", "research/2026-W49.qmd", echo = FALSE)

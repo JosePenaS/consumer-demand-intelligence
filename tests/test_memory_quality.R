@@ -72,7 +72,9 @@ check("small score change adds a week", m1[[1]]$ranked_weeks_unchanged == 4L)
 m2 <- update_story_memory(m1, upd("update", 66), "2026-W50", as.Date("2026-12-13"))
 check("5-point score change resets the count", m2[[1]]$ranked_weeks_unchanged == 0L)
 m3 <- update_story_memory(m1, upd("still_watching", 60), "2026-W50", as.Date("2026-12-13"))
-check("a still-watching week resets the count", m3[[1]]$ranked_weeks_unchanged == 0L)
+check("a still-watching week keeps the count", m3[[1]]$ranked_weeks_unchanged == 4L)
+m5 <- update_story_memory(m3, upd("update", 61), "2026-W51", as.Date("2026-12-20"))
+check("ranking again after sitting out adds to the count", m5[[1]]$ranked_weeks_unchanged == 5L)
 m4 <- update_story_memory(m1, upd("monitoring", 60), "2026-W50", as.Date("2026-12-13"))
 check("monitoring keeps the count", m4[[1]]$ranked_weeks_unchanged == 4L)
 
@@ -85,11 +87,45 @@ check("editor prompt has the stale-lead rule", grepl("8. Stale leads", src, fixe
 check("editor prompt has the demand-evidence rule", grepl("A retailer promotion, doorbuster", src, fixed = TRUE))
 check("catalyst rule forbids period-end dates", grepl("never a quarter-end or other period-end date", src, fixed = TRUE))
 
+# ---- Catalyst duplicates worded differently ----------------------------
+dup <- merge_catalysts(
+  list(
+    list(event = "ACOTAR book 7 publication", date = "2027-01-12", beneficiaries = "BMY.L"),
+    list(event = "GAIN 10-Q for quarter ended Dec 31, 2026 (expected; last year's was filed Feb 3, 2026)", date = "2027-02-03", beneficiaries = "GAIN")
+  ),
+  list(
+    list(event = "ACOTAR #7 publication", date = "2027-01-12", beneficiaries = "BMY.L"),
+    list(event = "GAIN 10-Q for quarter ended Dec 31, 2026 (expected)", date = "2027-02-03", beneficiaries = "GAIN (BDC)"),
+    list(event = "Sony FY26 Q3 results", date = "2027-02-03", beneficiaries = "SONY"),
+    list(event = "Other title publication", date = "2027-01-12", beneficiaries = "PRH and others")
+  ),
+  issue_date = as.Date("2026-12-13")
+)
+cat("Deduplicated catalysts:\n", format_catalysts(dup, as.Date("2026-12-13")), "\n\n", sep = "")
+check("same date + same ticker = one catalyst", length(dup) == 4)
+check("newer wording replaces older", any(vapply(dup, function(c) c$event == "ACOTAR #7 publication", logical(1))))
+check("same date, different company kept separate",
+      any(vapply(dup, function(c) c$event == "Sony FY26 Q3 results", logical(1))))
+check("tickers parsed", identical(sort(catalyst_tickers(list(beneficiaries = "TTWO; SONY (operating); AMD"))), c("AMD", "SONY", "TTWO")))
+
+# ---- Snapshot box -------------------------------------------------------
+quiet <- build_investment_snapshot(readLines("research/2026-W49.qmd", warn = FALSE, encoding = "UTF-8"))
+cat("W49 snapshot:\n", paste(quiet, collapse = "\n"), "\n\n", sep = "")
+check("quiet week shows NO LEAD STORY", any(grepl("NO LEAD STORY", quiet, fixed = TRUE)))
+check("quiet week shows no score badge", !any(grepl("/100", quiet, fixed = TRUE)))
+ranked <- build_investment_snapshot(readLines("research/2026-W48.qmd", warn = FALSE, encoding = "UTF-8"))
+check("ranked week keeps the full box", any(grepl("YELLOW", ranked, fixed = TRUE)) && any(grepl("59/100", ranked, fixed = TRUE)))
+
+check("prompt: one story per product", grepl("One product or franchise = one story", src, fixed = TRUE))
+check("prompt: no internal jargon in the briefing", grepl("never mention internal rules or machinery", src, fixed = TRUE))
+
 # ---- Live memory file -----------------------------------------------------
 live <- fromJSON("story_memory.json", simplifyVector = FALSE)$stories
 for (s in live) {
   keys <- vapply(s$pinned_facts %||% list(), pinned_fact_key, character(1))
   check(paste0(s$story_key, ": no duplicate pinned facts"), !any(duplicated(keys)))
+  check(paste0(s$story_key, ": no duplicate catalysts"),
+        length(merge_catalysts(list(), s$catalysts %||% list(), as.Date("2026-12-13"))) == length(s$catalysts %||% list()))
   check(paste0(s$story_key, ": no period-end catalysts"),
         !any(vapply(s$catalysts %||% list(), function(c) is_period_end_catalyst(c$event), logical(1))))
 }
