@@ -4,7 +4,7 @@ on:
   # Runs automatically when this branch is pushed (a workflow that only
   # exists on a branch cannot be started manually until it is on main).
   push:
-    branches: [demand-driver]
+    branches: [demand-driver, gpt6-migration]
     paths: ["consumer_demand_pipeline.R", "tests/test_demand_driver.R", ".github/workflows/test-demand-driver.yml"]
   workflow_dispatch:
     inputs:

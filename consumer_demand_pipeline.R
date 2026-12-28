@@ -3117,9 +3117,23 @@ if (!nzchar(OPENAI_API_KEY)) {
   )
 }
 
-OPENAI_RESEARCH_MODEL <- "gpt-5"
-OPENAI_EDITOR_MODEL <- "gpt-5"
-OPENAI_COHERENCE_MODEL <- "gpt-5-mini"
+# gpt-5 and gpt-5-mini were shut down in the OpenAI API on 2026-12-11.
+# Replacements named on OpenAI's deprecations page: gpt-6.2-sol (for gpt-5)
+# and gpt-6.1-terra (for gpt-5-mini).
+OPENAI_RESEARCH_MODEL <- "gpt-6.2-sol"
+OPENAI_EDITOR_MODEL <- "gpt-6.2-sol"
+OPENAI_COHERENCE_MODEL <- "gpt-6.1-terra"
+
+# OpenAI errors collected during the run. If the week ends with nothing to
+# publish and any of these happened, the run fails (red in GitHub Actions,
+# with an email) instead of quietly skipping the week.
+PIPELINE_API_ERRORS <- character()
+
+record_api_error <- function(where, e) {
+  msg <- paste0(where, ": ", conditionMessage(e))
+  PIPELINE_API_ERRORS <<- c(PIPELINE_API_ERRORS, msg)
+  invisible(msg)
+}
 
 openai_curl_request <- function(
     url,
@@ -3224,7 +3238,7 @@ start_web_research <- function(
     background = TRUE,
     tools = list(
       list(
-        type = "web_search_preview",
+        type = "web_search",
         search_context_size = "high"
       )
     ),
@@ -3518,6 +3532,7 @@ if (nrow(research_queue_pre_coherence) > 0) {
           row_i$evidence_text[[1]]
         ),
         error = function(e) {
+          record_api_error("Coherence check", e)
           tibble(
             coherent = FALSE,
             coherence_score = 0,
@@ -4086,6 +4101,7 @@ if (nrow(research_queue) > 0) {
           parent_name, ": ",
           conditionMessage(e)
         )
+        record_api_error(paste("Research for", parent_name), e)
         NULL
       }
     )
@@ -4572,7 +4588,7 @@ run_weekly_editor <- function(
       model = model,
       tools = list(
         list(
-          type = "web_search_preview",
+          type = "web_search",
           search_context_size = "medium"
         )
       ),
@@ -4639,6 +4655,15 @@ if (SKIP_PUBLICATION) {
     file.path(WEEKLY_OUTPUT_DIR, "skip_publication.flag")
   )
   message("No briefing this week: publication will be skipped by the workflow.")
+
+  if (length(PIPELINE_API_ERRORS) > 0) {
+    stop(
+      "No report this week because OpenAI calls failed (",
+      length(PIPELINE_API_ERRORS), " errors). First errors:\n- ",
+      paste(head(unique(PIPELINE_API_ERRORS), 3), collapse = "\n- "),
+      call. = FALSE
+    )
+  }
 }
 
 # ============================================================

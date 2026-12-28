@@ -34,7 +34,18 @@ for (e in exprs) {
 
 HIGH_GROWTH_THRESHOLD <- 200
 OPENAI_API_KEY <- Sys.getenv("OPENAI_API_KEY")
-OPENAI_RESEARCH_MODEL <- "gpt-5"
+OPENAI_RESEARCH_MODEL <- "gpt-6.2-sol"
+OPENAI_COHERENCE_MODEL <- "gpt-6.1-terra"
+
+# Smoke test for the cheap model used by the coherence gate: it must answer,
+# not error (an error here used to score every candidate 0 silently).
+coh <- run_coherence_classifier(
+  "is ps5 sold out everywhere",
+  "- Query: \"ps5 sold out\" | Bucket: rising | Google Trends value: 250 | Breakout: No"
+)
+print(coh)
+if (!is.numeric(coh$coherence_score) || is.na(coh$coherence_score[1])) stop("Coherence model returned no score")
+message("Coherence model OK: ", OPENAI_COHERENCE_MODEL, " score ", coh$coherence_score[1])
 
 q <- function(query, value, breakout = FALSE) {
   sprintf('- Query: "%s" | Bucket: rising | Google Trends value: %s | Breakout: %s | High growth: Yes | Candidate source: seed expansion',
