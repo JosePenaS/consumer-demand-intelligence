@@ -16,26 +16,26 @@ Each report moves from observed demand through verification, ownership mapping, 
 
 ::: {.research-feature}
 
-<div class="research-kicker">2026 · WEEK 49</div>
+<div class="research-kicker">2026 · WEEK 53</div>
 
-### NeeDoh scarcity and GAIN look‑through
+### ACOTAR two-book launch
 
 <div class="research-meta">
-<span class="research-badge research-badge-yellow">YELLOW</span>
-<span class="research-badge">59/100</span>
-<span class="research-badge">MEDIUM‑HIGH EVIDENCE</span>
+<span class="research-badge research-badge-orange">ORANGE</span>
+<span class="research-badge">68/100</span>
+<span class="research-badge">STRONG FOR DATES AND HISTORICAL SALES; LIMITED FOR BOOK 7 DEMAND EVIDENCE</span>
 </div>
 
-No lead stories qualified this week under our rules; the strongest ongoing item (NeeDoh/GAIN) did not deliver a new primary filing or a ≥5‑point score move to overcome stale‑lead discipline.
+Air Jordan 11 “Space Jam” inventory reappeared in several adult sizes on December 21. That is a useful availability check, but it does not show how many pairs sold or whether the release moved Nike or DICK’S results.
 
 <div class="research-stats">
 <div>
 <span>PUBLIC EXPOSURE</span>
-<strong>GAIN preferred equity + term debt in Schylling</strong>
+<strong>Bloomsbury (BMY), direct publishing; Target retail exposure not material on available evidence</strong>
 </div>
 <div>
 <span>MATERIALITY</span>
-<strong>Moderate</strong>
+<strong>Meaningful publisher exposure; no new earnings evidence</strong>
 </div>
 <div>
 <span>STATUS</span>
@@ -43,12 +43,13 @@ No lead stories qualified this week under our rules; the strongest ongoing item 
 </div>
 </div>
 
-[Read the full Week 49 report →](2026-W49.qmd){.research-report-link}
+[Read the full Week 53 report →](2026-W53.qmd){.research-report-link}
 
 :::
 
 ## All weekly reports
 
+- **[2026 · Week 53](2026-W53.qmd)** · 2026-12-28 — ACOTAR two-book launch (ORANGE, 68/100)
 - **[2026 · Week 49](2026-W49.qmd)** · 2026-12-06 — NeeDoh scarcity and GAIN look‑through (YELLOW, 59/100)
 - **[2026 · Week 48](2026-W48.qmd)** · 2026-11-29 — NeeDoh scarcity and GAIN look‑through (YELLOW, 59/100)
 - **[2026 · Week 47](2026-W47.qmd)** · 2026-11-22 — ACOTAR launch cycle (Bloomsbury) (ORANGE, 68/100)

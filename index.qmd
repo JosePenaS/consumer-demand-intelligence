@@ -15,17 +15,17 @@ The pipeline moves from demand discovery through web verification, corporate own
 
 <!-- LATEST-RESEARCH-START -->
 
-### 2026 · Week 49
+### 2026 · Week 53
 
-#### NeeDoh scarcity and GAIN look‑through
+#### ACOTAR two-book launch
 
-**YELLOW · 59/100 · Medium‑high evidence quality**
+**ORANGE · 68/100 · Strong for dates and historical sales; limited for book 7 demand evidence quality**
 
-No lead stories qualified this week under our rules; the strongest ongoing item (NeeDoh/GAIN) did not deliver a new primary filing or a ≥5‑point score move to overcome stale‑lead discipline.
+Air Jordan 11 “Space Jam” inventory reappeared in several adult sizes on December 21. That is a useful availability check, but it does not show how many pairs sold or whether the release moved Nike or DICK’S results.
 
 
 
-[Read the full Week 49 report →](research/2026-W49.qmd)
+[Read the full Week 53 report →](research/2026-W53.qmd)
 
 <!-- LATEST-RESEARCH-END -->
 

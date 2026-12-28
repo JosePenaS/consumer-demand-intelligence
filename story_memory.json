@@ -4,9 +4,9 @@
       "story_key": "needoh",
       "title": "NeeDoh scarcity and GAIN look-through",
       "first_reported": "2026-W34",
-      "times_reported": 8,
-      "last_reported": "2026-W49",
-      "last_reported_date": "2026-12-06",
+      "times_reported": 9,
+      "last_reported": "2026-W53",
+      "last_reported_date": "2026-12-28",
       "last_status": "still_watching",
       "last_priority": "YELLOW",
       "last_score": 59,
@@ -39,14 +39,49 @@
           "as_of": "2026-09-30",
           "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
           "verified_in": "2026-W48"
+        },
+        {
+          "fact": "Schylling preferred stock fair value (GAIN June 10-Q)",
+          "value": "$69.829M",
+          "as_of": "2026-06-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000017/gain-20260630.htm",
+          "verified_in": "2026-W53"
+        },
+        {
+          "fact": "Schylling preferred stock fair value and cost (GAIN September 10-Q)",
+          "value": "$77.882M fair value; $4.000M cost",
+          "as_of": "2026-09-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
+          "verified_in": "2026-W53"
+        },
+        {
+          "fact": "Schylling first-lien term debt outstanding and terms (historical June position)",
+          "value": "$16.981M; SOFR + 11.0%; 14.7% cash; due September 2027",
+          "as_of": "2026-06-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000017/gain-20260630.htm",
+          "verified_in": "2026-W53"
+        },
+        {
+          "fact": "Schylling term debt disclosed in the September 30 schedule (corrects prior September debt pin)",
+          "value": "None listed; $16.981M appears in the March 31 comparative, not the September 30 schedule",
+          "as_of": "2026-09-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
+          "verified_in": "2026-W53"
+        },
+        {
+          "fact": "GAIN investment portfolio fair value and net assets",
+          "value": "$1,430.865M portfolio fair value; $654.319M net assets",
+          "as_of": "2026-09-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
+          "verified_in": "2026-W53"
         }
       ],
       "catalysts": [
         {
-          "event": "GAIN 10-Q for quarter ended Dec 31, 2026 (expected; last year's was filed Feb 3, 2026)",
+          "event": "GAIN December-quarter results and Form 10-Q (expected)",
           "date": "2027-02-03",
           "beneficiaries": "GAIN",
-          "source_url": "https://www.barchart.com/story/news/3652/gladstone-investment-corporation-reports-financial-results-for-its-third-quarter-ended-december-31-2025"
+          "source_url": "https://www.gladstoneinvestment.com/newsroom/press-releases/detail/430/gladstone-investment-corporation-reports-financial-results"
         }
       ],
       "ranked_weeks_unchanged": 3
@@ -55,9 +90,9 @@
       "story_key": "acotar",
       "title": "Target ACOTAR midnight events and Bloomsbury's two-book launch",
       "first_reported": "2026-W40",
-      "times_reported": 4,
-      "last_reported": "2026-W49",
-      "last_reported_date": "2026-12-06",
+      "times_reported": 5,
+      "last_reported": "2026-W53",
+      "last_reported_date": "2026-12-28",
       "last_status": "still_watching",
       "last_priority": "ORANGE",
       "last_score": 68,
@@ -65,10 +100,10 @@
       "pinned_facts": [
         {
           "fact": "Two ACOTAR publication dates (RNS)",
-          "value": "Oct 27, 2026 and Jan 12, 2027",
+          "value": "October 27, 2026 and January 12, 2027",
           "as_of": "2026-03-05",
           "source_url": "https://www.bloomsbury-ir.co.uk/media/press_releases/2026/050326.asp",
-          "verified_in": "2026-W47"
+          "verified_in": "2026-W53"
         }
       ],
       "catalysts": [
@@ -85,23 +120,51 @@
       "story_key": "ps5pro",
       "title": "PS5/PS5 Pro holiday scarcity (GTA VI-driven)",
       "first_reported": "2026-W47",
-      "times_reported": 3,
+      "times_reported": 4,
       "pinned_facts": [],
-      "last_reported": "2026-W49",
-      "last_reported_date": "2026-12-06",
-      "last_status": "monitoring",
+      "last_reported": "2026-W53",
+      "last_reported_date": "2026-12-28",
+      "last_status": "still_watching",
       "last_priority": "WHITE",
       "last_score": 48,
       "last_summary": "Short-lived GTA VI + holiday shortages; watch Dec 18 PS Direct refurb shipments and any Sony holiday commentary for persistence/mix effects.",
       "catalysts": [
         {
-          "event": "PS Direct refurbished PS5 bundles ship (US)",
+          "event": "Scheduled U.S. PlayStation Direct refurbished PS5 Slim bundle shipping; fulfillment unverified",
           "date": "2026-12-18",
-          "beneficiaries": "SONY (operating)",
+          "beneficiaries": "SONY",
           "source_url": "https://www.pushsquare.com/news/2026/12/ps5-stock-is-so-scarce-sonys-now-taking-pre-orders-for-refurbished-units"
+        },
+        {
+          "event": "Sony fiscal Q3 earnings announcement",
+          "date": "2027-02-04",
+          "beneficiaries": "SONY",
+          "source_url": "https://www.sony.com/en/SonyInfo/IR/news/IR_Schedule2026_E.pdf"
         }
       ],
       "ranked_weeks_unchanged": 0
+    },
+    {
+      "story_key": "spacejam11",
+      "title": "Air Jordan 11 “Space Jam” replenishment",
+      "first_reported": "2026-W53",
+      "times_reported": 1,
+      "pinned_facts": [],
+      "last_reported": "2026-W53",
+      "last_reported_date": "2026-12-28",
+      "ranked_weeks_unchanged": 0,
+      "last_status": "monitoring",
+      "last_priority": "WHITE",
+      "last_score": 46,
+      "last_summary": "A December 21 adult-size availability snapshot merits a short watch, but no SKU-level sell-through or meaningful increment for Nike or DICK'S is verified.",
+      "catalysts": [
+        {
+          "event": "DICK'S fiscal Q4 results (expected; tentatively scheduled by management)",
+          "date": "2027-03-09",
+          "beneficiaries": "DKS",
+          "source_url": "https://s205.q4cdn.com/510074553/files/content_files/3Q26_DKS_Transcript_vF.pdf#page=3"
+        }
+      ]
     }
   ]
 }
